@@ -161,6 +161,11 @@ class PMTilesReader:
         return None
 
     @property
+    def is_vector(self) -> bool:
+        """Whether the tiles are vector tiles (MVT or MLT)."""
+        return self.tile_type in (TileType.MVT, TileType.MLT)
+
+    @property
     def minzoom(self) -> int:
         """The minimum zoom of the archive."""
         return self.header["min_zoom"]

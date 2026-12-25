@@ -30,6 +30,7 @@ async def test_reader_vector():
     assert src.center[2] == 0
     assert src.tile_compression == Compression.GZIP
     assert src.tile_type == TileType.MVT
+    assert src.is_vector
 
     metadata = await src.metadata()
     assert "attribution" in metadata
@@ -49,6 +50,7 @@ async def test_reader_raster():
     assert src.center[2] == 12
     assert src.tile_compression == Compression.NONE
     assert src.tile_type == TileType.WEBP
+    assert not src.is_vector
 
     metadata = await src.metadata()
     assert "attribution" in metadata
